@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: components/common/HeroSection.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: components/common/HeroSection.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> components/common/HeroSection.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import React from &#x27;react&#x27;;
+
+interface HeroSectionProps {
+  title: string;
+  subtitle?: string;
+  backgroundImage: string;
+  children?: React.ReactNode;
+}
+
+const HeroSection: React.FC&lt;HeroSectionProps&gt; = ({
+  title,
+  subtitle,
+  backgroundImage,
+  children,
+}) =&gt; {
+  return (
+    &lt;section
+      className=&quot;bg-cover bg-center h-[70vh] md:h-screen flex items-center justify-center text-white relative&quot;
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+      aria-label={title}
+    &gt;
+      {/* Base dark overlay for contrast and readability */}
+      &lt;div className=&quot;absolute inset-0 bg-black bg-opacity-50&quot; /&gt;
+      {/* Themed color tint overlay for dynamic branding */}
+      &lt;div className=&quot;absolute inset-0 bg-theme-primary opacity-20&quot; /&gt;
+
+      &lt;div className=&quot;relative text-center px-4 animate-fade-in-up&quot;&gt;
+        &lt;h1 className=&quot;text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 text-shadow-lg&quot;&gt;
+          {title}
+        &lt;/h1&gt;
+        {subtitle &amp;&amp; (
+          &lt;p className=&quot;text-lg md:text-2xl font-light max-w-2xl mx-auto text-shadow&quot;&gt;
+            {subtitle}
+          &lt;/p&gt;
+        )}
+        {children}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+};
+
+export default HeroSection;</div>
+    </div>
+</body>
+</html>

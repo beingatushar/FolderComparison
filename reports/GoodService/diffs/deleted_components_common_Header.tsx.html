@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: components/common/Header.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: components/common/Header.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> components/common/Header.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import React, { useState } from &#x27;react&#x27;;
+import { Link, useLocation } from &#x27;react-router-dom&#x27;;
+import { FaBars, FaTimes, FaShoppingBag } from &#x27;react-icons/fa&#x27;;
+import ThemeToggle from &#x27;./ThemeToggle&#x27;;
+
+const Header: React.FC = () =&gt; {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const toggleMenu = () =&gt; {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const isActive = (path: string) =&gt; location.pathname === path;
+
+  const navLinks = [
+    { to: &#x27;/&#x27;, label: &#x27;Home&#x27; },
+    { to: &#x27;/shop&#x27;, label: &#x27;Shop&#x27; },
+    { to: &#x27;/about&#x27;, label: &#x27;About Us&#x27; },
+    { to: &#x27;/contact&#x27;, label: &#x27;Contact&#x27; },
+  ];
+
+  return (
+    &lt;header className=&quot;bg-white/90 dark:bg-brand-dark/90 backdrop-blur-md fixed w-full z-50 shadow-sm text-gray-800 dark:text-gray-200&quot;&gt;
+      &lt;div className=&quot;container mx-auto px-6 py-4 flex justify-between items-center&quot;&gt;
+        &lt;Link to=&quot;/&quot; className=&quot;text-2xl font-bold text-theme-primary&quot;&gt;
+          Charming Moments
+        &lt;/Link&gt;
+        &lt;nav className=&quot;hidden md:flex space-x-8 items-center&quot;&gt;
+          {navLinks.map(({ to, label }) =&gt; (
+            &lt;Link
+              key={to}
+              to={to}
+              className={`transition-all duration-300 hover:text-theme-primary ${
+                isActive(to) ? &#x27;text-theme-primary font-semibold&#x27; : &#x27;&#x27;
+              }`}
+            &gt;
+              {label}
+            &lt;/Link&gt;
+          ))}
+        &lt;/nav&gt;
+        &lt;div className=&quot;flex items-center space-x-4&quot;&gt;
+          &lt;ThemeToggle /&gt;
+          &lt;Link
+            to=&quot;/cart&quot;
+            aria-label=&quot;Cart&quot;
+            className={`p-2 rounded-full transition-colors duration-200 border border-theme-primary ${
+              isActive(&#x27;/cart&#x27;)
+                ? &#x27;bg-theme-primary text-white&#x27;
+                : &#x27;bg-gray-100 dark:bg-brand-dark-secondary text-gray-600 dark:text-gray-300 hover:bg-theme-secondary dark:hover:bg-white/10&#x27;
+            }`}
+          &gt;
+            &lt;FaShoppingBag size={24} /&gt;
+          &lt;/Link&gt;
+          &lt;button
+            onClick={toggleMenu}
+            className=&quot;md:hidden text-gray-800 dark:text-gray-200 hover:text-theme-primary dark:hover:text-theme-primary focus:outline-none&quot;
+            aria-label=&quot;Toggle menu&quot;
+          &gt;
+            {isMenuOpen ? &lt;FaTimes size={24} /&gt; : &lt;FaBars size={24} /&gt;}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      {isMenuOpen &amp;&amp; (
+        &lt;div className=&quot;md:hidden bg-white dark:bg-brand-dark shadow-lg&quot;&gt;
+          &lt;nav className=&quot;flex flex-col space-y-4 p-6&quot;&gt;
+            {navLinks.map(({ to, label }) =&gt; (
+              &lt;Link
+                key={to}
+                to={to}
+                className={`text-center py-2 rounded-md transition-all duration-300 ${
+                  isActive(to)
+                    ? &#x27;bg-theme-primary text-white font-semibold&#x27;
+                    : &#x27;bg-opacity-10 hover:bg-theme-secondary dark:hover:bg-white/10&#x27;
+                }`}
+                onClick={toggleMenu}
+              &gt;
+                {label}
+              &lt;/Link&gt;
+            ))}
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/header&gt;
+  );
+};
+
+export default Header;</div>
+    </div>
+</body>
+</html>

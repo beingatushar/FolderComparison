@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: controllers/productController.ts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: controllers/productController.ts</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> controllers/productController.ts</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-green-600">Added</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import { Request, Response, NextFunction } from &quot;express&quot;;
+import { IProductService } from &quot;../interfaces/IProductService&quot;;
+import { z } from &quot;zod&quot;;
+import { ApiResponse } from &quot;../utils/ApiResponse&quot;;
+import { ApiError } from &quot;../utils/ApiError&quot;;
+
+// Schemas remain the same...
+const productSchema = z.object({
+  category: z.string().trim().min(1, &quot;Category is required&quot;),
+  name: z.string().trim().min(1, &quot;Name is required&quot;),
+  price: z.number().positive(&quot;Price must be a positive number&quot;),
+  // ...other fields
+});
+const updateProductSchema = productSchema.partial();
+const bulkProductSchema = z.array(productSchema);
+
+export class ProductController {
+  private productService: IProductService;
+
+  constructor(productService: IProductService) {
+    this.productService = productService;
+  }
+
+  getAllProducts = async (req: Request, res: Response) =&gt; {
+    const products = await this.productService.getAllProducts(req.query);
+    console.log(req.query);
+    new ApiResponse(200, products, &quot;Products retrieved successfully&quot;).send(res);
+  };
+
+  getProductById = async (req: Request, res: Response) =&gt; {
+    const product = await this.productService.getProductById(req.params.id);
+    if (!product) {
+      throw new ApiError(404, &quot;Product not found&quot;);
+    }
+    new ApiResponse(200, product, &quot;Product retrieved successfully&quot;).send(res);
+  };
+
+  createProduct = async (req: Request, res: Response) =&gt; {
+    const validatedData = productSchema.parse(req.body);
+    const newProduct = await this.productService.createProduct(
+      validatedData as any,
+    );
+    new ApiResponse(201, newProduct, &quot;Product created successfully&quot;).send(res);
+  };
+
+  updateProduct = async (req: Request, res: Response) =&gt; {
+    const validatedData = updateProductSchema.parse(req.body);
+    const updatedProduct = await this.productService.updateProduct(
+      req.params.id,
+      validatedData,
+    );
+    if (!updatedProduct) {
+      throw new ApiError(404, &quot;Product not found&quot;);
+    }
+    new ApiResponse(200, updatedProduct, &quot;Product updated successfully&quot;).send(
+      res,
+    );
+  };
+
+  deleteProduct = async (req: Request, res: Response) =&gt; {
+    const deletedProduct = await this.productService.deleteProduct(
+      req.params.id,
+    );
+    if (!deletedProduct) {
+      throw new ApiError(404, &quot;Product not found&quot;);
+    }
+    new ApiResponse(
+      200,
+      { id: req.params.id },
+      &quot;Product deleted successfully&quot;,
+    ).send(res);
+  };
+
+  getAllCategories = async (req: Request, res: Response) =&gt; {
+    const categories = await this.productService.getAllCategories();
+    new ApiResponse(200, categories, &quot;Categories retrieved successfully&quot;).send(
+      res,
+    );
+  };
+
+  createBulkProducts = async (req: Request, res: Response) =&gt; {
+    const validatedData = bulkProductSchema.parse(req.body);
+    const newProducts = await this.productService.createBulkProducts(
+      validatedData as any[],
+    );
+    new ApiResponse(
+      201,
+      newProducts,
+      &quot;Bulk products created successfully&quot;,
+    ).send(res);
+  };
+}</div>
+    </div>
+</body>
+</html>

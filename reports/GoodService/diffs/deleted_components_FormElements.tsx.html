@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: components/FormElements.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: components/FormElements.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> components/FormElements.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import React from &#x27;react&#x27;;
+import { Product } from &#x27;../types/product.types&#x27;;
+
+export interface InputFieldProps {
+  label: string;
+  id: string;
+  name: string;
+  type?: string;
+  value?: any;
+  onChange: (
+    e: React.ChangeEvent&lt;HTMLInputElement | HTMLTextAreaElement&gt;
+  ) =&gt; void;
+}
+
+export const InputField: React.FC&lt;InputFieldProps&gt; = ({
+  label,
+  id,
+  value,
+  onChange,
+  type = &#x27;text&#x27;,
+}) =&gt; (
+  &lt;div className=&quot;flex flex-col&quot;&gt;
+    &lt;label
+      htmlFor={id}
+      className=&quot;text-sm font-medium text-gray-700 dark:text-gray-300 mb-1&quot;
+    &gt;
+      {label}
+    &lt;/label&gt;
+    &lt;input
+      type={type}
+      id={id}
+      name={id}
+      value={value}
+      onChange={onChange}
+      placeholder={label}
+      className=&quot;w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-theme-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200&quot;
+    /&gt;
+  &lt;/div&gt;
+);
+
+export const ImageUploadField: React.FC&lt;{
+  onImageUpload: (e: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; void;
+  newProduct: Partial&lt;Product&gt;;
+}&gt; = ({ onImageUpload, newProduct }) =&gt; (
+  &lt;&gt;
+    &lt;div className=&quot;flex flex-col&quot;&gt;
+      &lt;label
+        htmlFor=&quot;image-upload&quot;
+        className=&quot;text-sm font-medium text-gray-700 dark:text-gray-300 mb-1&quot;
+      &gt;
+        Upload Image
+      &lt;/label&gt;
+      &lt;input
+        type=&quot;file&quot;
+        id=&quot;image-upload&quot;
+        accept=&quot;image/*&quot;
+        onChange={onImageUpload}
+        className=&quot;w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-theme-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200&quot;
+      /&gt;
+    &lt;/div&gt;
+
+    {newProduct.image &amp;&amp; (
+      &lt;div className=&quot;col-span-full&quot;&gt;
+        &lt;label className=&quot;text-sm font-medium text-gray-700 dark:text-gray-300 mb-1&quot;&gt;
+          Image Preview
+        &lt;/label&gt;
+        &lt;img
+          loading=&quot;lazy&quot;
+          src={newProduct.image}
+          alt=&quot;Product Preview&quot;
+          className=&quot;w-32 h-32 object-cover rounded-lg&quot;
+        /&gt;
+      &lt;/div&gt;
+    )}
+  &lt;/&gt;
+);
+
+export const SubmitButton: React.FC&lt;{
+  isEditing: boolean;
+  loading: boolean;
+}&gt; = ({ isEditing, loading }) =&gt; (
+  &lt;button
+    type=&quot;submit&quot;
+    disabled={loading}
+    className=&quot;w-full sm:w-auto bg-theme-primary text-white px-4 py-2 rounded-lg hover:opacity-90 transition duration-300 disabled:opacity-50&quot;
+  &gt;
+    {loading ? &#x27;Saving...&#x27; : isEditing ? &#x27;Update Product&#x27; : &#x27;Add Product&#x27;}
+  &lt;/button&gt;
+);
+
+export const CancelButton: React.FC&lt;{ onCancel: () =&gt; void }&gt; = ({
+  onCancel,
+}) =&gt; (
+  &lt;button
+    type=&quot;button&quot;
+    onClick={onCancel}
+    className=&quot;w-full sm:w-auto bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition duration-300&quot;
+  &gt;
+    Cancel
+  &lt;/button&gt;
+);</div>
+    </div>
+</body>
+</html>

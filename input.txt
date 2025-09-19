@@ -1,0 +1,19 @@
+# --- Folder Comparison Tool Configuration ---
+
+# Comma-separated list of server names or IPs.
+# This script is configured to use local paths for testing.
+# To use UNC paths, uncomment the relevant lines in main.ps1.
+servers=DTSERVER
+
+# Name of the application/project to be compared.
+appname=GoodService
+
+# (Optional) Base path for the old version of the application.
+# If left blank, it defaults to the appname.
+# Example: D$/Applications/
+BASE_OLD_DIR=/temp/backupforrollback/
+
+# (Optional) Base path for the new version of the application.
+# If left blank, it defaults to the appname.
+# Example: D$/Applications/
+BASE_NEW_DIR=/inetpub/websrvhub/

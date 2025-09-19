@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folder Comparison Report</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .text-wrap-balance { text-wrap: balance; }
+  .text-wrap-pretty { text-wrap: pretty; }
+</style>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          added: '#10B981',
+          deleted: '#EF4444',
+          modified: '#F59E0B',
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans p-8">
+<div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-lg p-6 space-y-6">
+<h1 class="text-4xl font-bold text-gray-900 mb-4">Folder Comparison Report</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono">
+<div class="p-4 bg-gray-100 rounded-lg"><strong>Application:</strong> GoodService</div>
+<div class="p-4 bg-gray-100 rounded-lg"><strong>Generated On:</strong> 2025-09-19 13:38:02</div>
+<div class="p-4 bg-gray-100 rounded-lg"><strong>Old Folder:</strong> <span class="break-all">/home/beingatushar/Desktop/vanshita/frontend/src</span></div>
+<div class="p-4 bg-gray-100 rounded-lg"><strong>New Folder:</strong> <span class="break-all">/home/beingatushar/Desktop/vanshita/backend/src</span></div>
+</div>
+<h2 class="text-2xl font-semibold border-b pb-2 mt-8">Summary of Changes</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+<div class="p-4 bg-green-100 text-green-700 rounded-lg"><strong class="text-xl">17</strong><p>Files Added</p></div>
+<div class="p-4 bg-red-100 text-red-700 rounded-lg"><strong class="text-xl">43</strong><p>Files Deleted</p></div>
+<div class="p-4 bg-yellow-100 text-yellow-700 rounded-lg"><strong class="text-xl">1</strong><p>Files Modified</p></div>
+<div class="p-4 bg-gray-100 text-gray-700 rounded-lg"><strong class="text-xl">0</strong><p>Files Unchanged</p></div>
+</div>
+<div class="space-y-4">
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_app.ts.html" target="_blank" class="underline">app.ts</a></span></div>
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_server.ts.html" target="_blank" class="underline">server.ts</a></span></div>
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_App.tsx.html" target="_blank" class="underline">App.tsx</a></span></div>
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_main.tsx.html" target="_blank" class="underline">main.tsx</a></span></div>
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_vite-env.d.ts.html" target="_blank" class="underline">vite-env.d.ts</a></span></div>
+<div class="ml-0 flex items-center space-x-2 py-1"><span class="font-bold text-yellow-600">~</span><span class="font-semibold text-yellow-600 text-wrap-pretty"><a href="diffs/styles.css.html" target="_blank" class="underline">styles.css</a></span></div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">api/</div><div class="ml-4 mt-2 mb-1"><div class="font-bold text-gray-900">routes/</div><div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_api_routes_productRoutes.ts.html" target="_blank" class="underline">api/routes/productRoutes.ts</a></span></div>
+</div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">assets/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_assets_about_us.jpg.html" target="_blank" class="underline">assets/about_us.jpg</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_assets_contact.jpeg.html" target="_blank" class="underline">assets/contact.jpeg</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_assets_home.png.html" target="_blank" class="underline">assets/home.png</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_assets_logo.png.html" target="_blank" class="underline">assets/logo.png</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_assets_shop.png.html" target="_blank" class="underline">assets/shop.png</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">components/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_AddressForm.tsx.html" target="_blank" class="underline">components/AddressForm.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_CartItem.tsx.html" target="_blank" class="underline">components/CartItem.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_CategorySlider.tsx.html" target="_blank" class="underline">components/CategorySlider.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_EmptyCart.tsx.html" target="_blank" class="underline">components/EmptyCart.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_FormElements.tsx.html" target="_blank" class="underline">components/FormElements.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductCard.tsx.html" target="_blank" class="underline">components/ProductCard.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductForm.tsx.html" target="_blank" class="underline">components/ProductForm.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductImage.tsx.html" target="_blank" class="underline">components/ProductImage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductInformation.tsx.html" target="_blank" class="underline">components/ProductInformation.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductList.tsx.html" target="_blank" class="underline">components/ProductList.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_ProductTable.tsx.html" target="_blank" class="underline">components/ProductTable.tsx</a></span></div>
+<div class="ml-4 mt-2 mb-1"><div class="font-bold text-gray-900">common/</div><div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_Footer.tsx.html" target="_blank" class="underline">components/common/Footer.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_Header.tsx.html" target="_blank" class="underline">components/common/Header.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_HeroSection.tsx.html" target="_blank" class="underline">components/common/HeroSection.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_Layout.tsx.html" target="_blank" class="underline">components/common/Layout.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_ProductCardSkeleton.tsx.html" target="_blank" class="underline">components/common/ProductCardSkeleton.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_Spinner.tsx.html" target="_blank" class="underline">components/common/Spinner.tsx</a></span></div>
+<div class="ml-8 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_components_common_ThemeToggle.tsx.html" target="_blank" class="underline">components/common/ThemeToggle.tsx</a></span></div>
+</div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">config/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_config_index.ts.html" target="_blank" class="underline">config/index.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">controllers/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_controllers_productController.ts.html" target="_blank" class="underline">controllers/productController.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">interfaces/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_interfaces_IProductRepository.ts.html" target="_blank" class="underline">interfaces/IProductRepository.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_interfaces_IProductService.ts.html" target="_blank" class="underline">interfaces/IProductService.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">loaders/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_loaders_dependencyInjector.ts.html" target="_blank" class="underline">loaders/dependencyInjector.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">middlewares/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_middlewares_errorHandler.ts.html" target="_blank" class="underline">middlewares/errorHandler.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">models/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_models_productModel.ts.html" target="_blank" class="underline">models/productModel.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">pages/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_AboutPage.tsx.html" target="_blank" class="underline">pages/AboutPage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_AdminPage.tsx.html" target="_blank" class="underline">pages/AdminPage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_CartPage.tsx.html" target="_blank" class="underline">pages/CartPage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_ContactPage.tsx.html" target="_blank" class="underline">pages/ContactPage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_HomePage.tsx.html" target="_blank" class="underline">pages/HomePage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_ProductPage.tsx.html" target="_blank" class="underline">pages/ProductPage.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_pages_ShopPage.tsx.html" target="_blank" class="underline">pages/ShopPage.tsx</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">repositories/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_repositories_productRepository.ts.html" target="_blank" class="underline">repositories/productRepository.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">services/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_services_productService.ts.html" target="_blank" class="underline">services/productService.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_services_apiService.ts.html" target="_blank" class="underline">services/apiService.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_services_imageUploadService.ts.html" target="_blank" class="underline">services/imageUploadService.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">stores/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_stores_useAddressForm.tsx.html" target="_blank" class="underline">stores/useAddressForm.tsx</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_stores_useCartStore.ts.html" target="_blank" class="underline">stores/useCartStore.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_stores_useProductStore.ts.html" target="_blank" class="underline">stores/useProductStore.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_stores_useThemeStore.ts.html" target="_blank" class="underline">stores/useThemeStore.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">types/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_types_addressForm.types.ts.html" target="_blank" class="underline">types/addressForm.types.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_types_apiError.types.ts.html" target="_blank" class="underline">types/apiError.types.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_types_product.types.ts.html" target="_blank" class="underline">types/product.types.ts</a></span></div>
+</div>
+<div class="ml-0 mt-2 mb-1"><div class="font-bold text-gray-900">utils/</div><div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_utils_ApiError.ts.html" target="_blank" class="underline">utils/ApiError.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_utils_ApiResponse.ts.html" target="_blank" class="underline">utils/ApiResponse.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_utils_catchAsync.ts.html" target="_blank" class="underline">utils/catchAsync.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_utils_db.ts.html" target="_blank" class="underline">utils/db.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-green-600">+</span><span class="font-semibold text-green-600 text-wrap-pretty"><a href="diffs/added_utils_logger.ts.html" target="_blank" class="underline">utils/logger.ts</a></span></div>
+<div class="ml-4 flex items-center space-x-2 py-1"><span class="font-bold text-red-600">-</span><span class="font-semibold text-red-600 text-wrap-pretty"><a href="diffs/deleted_utils_utils.ts.html" target="_blank" class="underline">utils/utils.ts</a></span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

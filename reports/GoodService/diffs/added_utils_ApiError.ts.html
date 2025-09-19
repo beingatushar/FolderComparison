@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: utils/ApiError.ts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: utils/ApiError.ts</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> utils/ApiError.ts</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-green-600">Added</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">export class ApiError extends Error {
+  statusCode: number;
+  isOperational: boolean;
+
+  constructor(
+    statusCode: number,
+    message: string,
+    isOperational = true,
+    stack = &quot;&quot;,
+  ) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = isOperational;
+    if (stack) {
+      this.stack = stack;
+    } else {
+      Error.captureStackTrace(this, this.constructor);
+    }
+  }
+}</div>
+    </div>
+</body>
+</html>

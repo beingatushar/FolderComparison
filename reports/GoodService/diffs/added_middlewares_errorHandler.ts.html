@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: middlewares/errorHandler.ts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: middlewares/errorHandler.ts</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> middlewares/errorHandler.ts</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-green-600">Added</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import { Request, Response, NextFunction } from &quot;express&quot;;
+import { ApiError } from &quot;../utils/ApiError&quot;;
+import logger from &quot;../utils/logger&quot;;
+import { config } from &quot;../config&quot;;
+
+const errorHandler = (
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) =&gt; {
+  let error = err;
+
+  // If error is not an instance of ApiError, convert it
+  if (!(error instanceof ApiError)) {
+    const statusCode = 500;
+    const message = error.message || &quot;Something went wrong&quot;;
+    error = new ApiError(statusCode, message, false, err.stack);
+  }
+
+  const { statusCode, message } = error as ApiError;
+
+  logger.error(message, { stack: error.stack });
+
+  const response = {
+    success: false,
+    message,
+    ...(config.nodeEnv === &quot;development&quot; &amp;&amp; { stack: error.stack }),
+  };
+
+  res.status(statusCode).json(response);
+};
+
+export default errorHandler;</div>
+    </div>
+</body>
+</html>

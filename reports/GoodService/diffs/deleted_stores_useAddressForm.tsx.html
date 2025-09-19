@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: stores/useAddressForm.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: stores/useAddressForm.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> stores/useAddressForm.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import { useState, useCallback, useEffect } from &#x27;react&#x27;;
+import { AddressFormState } from &#x27;../types/addressForm.types&#x27;;
+
+export const useAddressForm = () =&gt; {
+  const [formState, setFormState] = useState&lt;AddressFormState&gt;({
+    name: &#x27;&#x27;,
+    mobile: &#x27;&#x27;,
+    houseNumber: &#x27;&#x27;,
+    area: &#x27;&#x27;,
+    pincode: &#x27;&#x27;,
+    city: &#x27;&#x27;,
+    state: &#x27;&#x27;,
+  });
+
+  const [errors, setErrors] = useState&lt;Record&lt;string, string&gt;&gt;({});
+  const [isFetchingPincode, setIsFetchingPincode] = useState(false);
+  const [pincodeError, setPincodeError] = useState(&#x27;&#x27;);
+
+  const updateField = useCallback(
+    (field: keyof AddressFormState, value: string) =&gt; {
+      setFormState((prevState) =&gt; ({ ...prevState, [field]: value }));
+      if (errors[field]) {
+        setErrors((prevErrors) =&gt; ({ ...prevErrors, [field]: &#x27;&#x27; }));
+      }
+    },
+    [errors]
+  );
+
+  const validate = useCallback(() =&gt; {
+    const newErrors: Record&lt;string, string&gt; = {};
+    if (!formState.name.trim()) newErrors.name = &#x27;Name is required.&#x27;;
+    if (!/^\d{10}$/.test(formState.mobile))
+      newErrors.mobile = &#x27;Enter a valid 10-digit number.&#x27;;
+    if (!formState.houseNumber.trim())
+      newErrors.houseNumber = &#x27;House number is required.&#x27;;
+    if (!formState.area.trim()) newErrors.area = &#x27;Area is required.&#x27;;
+    if (!/^\d{6}$/.test(formState.pincode))
+      newErrors.pincode = &#x27;Pincode must be 6 digits.&#x27;;
+    if (!formState.city.trim()) newErrors.city = &#x27;City is required.&#x27;;
+    if (!formState.state.trim()) newErrors.state = &#x27;State is required.&#x27;;
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }, [formState]);
+
+  useEffect(() =&gt; {
+    const fetchPincodeDetails = async () =&gt; {
+      if (formState.pincode.length !== 6) {
+        if (formState.city || formState.state) {
+          updateField(&#x27;city&#x27;, &#x27;&#x27;);
+          updateField(&#x27;state&#x27;, &#x27;&#x27;);
+        }
+        return;
+      }
+
+      setIsFetchingPincode(true);
+      setPincodeError(&#x27;&#x27;);
+
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_PINCODE_API_URL}/${formState.pincode}`
+        );
+        const data = await response.json();
+
+        if (data[0].Status === &#x27;Success&#x27; &amp;&amp; data[0].PostOffice) {
+          const firstPostOffice = data[0].PostOffice[0];
+          updateField(
+            &#x27;city&#x27;,
+            firstPostOffice.Block || firstPostOffice.District
+          );
+          updateField(&#x27;state&#x27;, firstPostOffice.State);
+        } else {
+          setPincodeError(&#x27;Invalid pincode or no data found&#x27;);
+          updateField(&#x27;city&#x27;, &#x27;&#x27;);
+          updateField(&#x27;state&#x27;, &#x27;&#x27;);
+        }
+      } catch (error) {
+        console.error(&#x27;Error fetching pincode details:&#x27;, error);
+        setPincodeError(&#x27;Failed to fetch pincode details&#x27;);
+        updateField(&#x27;city&#x27;, &#x27;&#x27;);
+        updateField(&#x27;state&#x27;, &#x27;&#x27;);
+      } finally {
+        setIsFetchingPincode(false);
+      }
+    };
+
+    const debounceTimer = setTimeout(() =&gt; {
+      fetchPincodeDetails();
+    }, 500);
+
+    return () =&gt; clearTimeout(debounceTimer);
+  }, [formState.pincode, updateField]);
+
+  return {
+    formState,
+    errors,
+    updateField,
+    validate,
+    isFetchingPincode,
+    pincodeError,
+  };
+};</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: pages/ProductPage.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: pages/ProductPage.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> pages/ProductPage.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import React, { useEffect, useState, useCallback } from &#x27;react&#x27;;
+import { useParams, Link } from &#x27;react-router-dom&#x27;;
+import { toast } from &#x27;react-hot-toast&#x27;;
+import { FaChevronRight } from &#x27;react-icons/fa&#x27;;
+
+import { Product } from &#x27;../types/product.types&#x27;;
+import { useProductStore } from &#x27;../stores/useProductStore&#x27;;
+import useCartStore from &#x27;../stores/useCartStore&#x27;;
+
+import Spinner from &#x27;../components/common/Spinner&#x27;;
+import ProductInformation from &#x27;../components/ProductInformation&#x27;;
+import { ProductCard } from &#x27;../components/ProductCard&#x27;;
+import ProductImage from &#x27;../components/ProductImage&#x27;;
+
+const ProductNotFound: React.FC = () =&gt; (
+  &lt;div className=&quot;flex flex-col items-center justify-center text-center py-20 min-h-[60vh]&quot;&gt;
+    &lt;h1 className=&quot;text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4&quot;&gt;
+      Product Not Found
+    &lt;/h1&gt;
+    &lt;p className=&quot;text-gray-600 dark:text-gray-400 mb-6&quot;&gt;
+      Sorry, we couldn&#x27;t find the product you&#x27;re looking for.
+    &lt;/p&gt;
+    &lt;Link
+      to=&quot;/shop&quot;
+      className=&quot;bg-theme-primary text-white px-6 py-2 rounded-lg hover:opacity-90 transition duration-300&quot;
+    &gt;
+      Continue Shopping
+    &lt;/Link&gt;
+  &lt;/div&gt;
+);
+
+const Breadcrumb: React.FC&lt;{ product: Product }&gt; = ({ product }) =&gt; (
+  &lt;nav className=&quot;text-sm mb-8 flex items-center space-x-2 text-gray-500 dark:text-gray-400 flex-wrap&quot;&gt;
+    &lt;Link to=&quot;/&quot; className=&quot;hover:text-theme-primary&quot;&gt;
+      Home
+    &lt;/Link&gt;
+    &lt;FaChevronRight size={10} /&gt;
+    &lt;Link to=&quot;/shop&quot; className=&quot;hover:text-theme-primary&quot;&gt;
+      Shop
+    &lt;/Link&gt;
+    &lt;FaChevronRight size={10} /&gt;
+    &lt;Link
+      to={`/shop?categories=${product.category}`}
+      className=&quot;hover:text-theme-primary capitalize&quot;
+    &gt;
+      {product.category.replace(/-/g, &#x27; &#x27;)}
+    &lt;/Link&gt;
+    &lt;FaChevronRight size={10} /&gt;
+    &lt;span className=&quot;text-gray-800 dark:text-gray-200 font-medium truncate max-w-[150px] sm:max-w-none&quot;&gt;
+      {product.name}
+    &lt;/span&gt;
+  &lt;/nav&gt;
+);
+
+const RelatedProducts: React.FC&lt;{
+  category: string;
+  currentProductId: string;
+}&gt; = ({ category, currentProductId }) =&gt; {
+  const { fetchAllProducts } = useProductStore();
+  const [related, setRelated] = useState&lt;Product[]&gt;([]);
+
+  useEffect(() =&gt; {
+    const loadRelated = async () =&gt; {
+      try {
+        const products = await fetchAllProducts({ categories: [category] });
+        // Filter out the current product and take up to 4 others
+        setRelated(
+          products.filter((p) =&gt; p.id !== currentProductId).slice(0, 4)
+        );
+      } catch (error) {
+        console.error(&#x27;Failed to fetch related products&#x27;, error);
+      }
+    };
+    loadRelated();
+  }, [category, currentProductId, fetchAllProducts]);
+
+  if (related.length === 0) return null;
+
+  return (
+    &lt;div className=&quot;mt-16 sm:mt-24&quot;&gt;
+      &lt;h2 className=&quot;text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6&quot;&gt;
+        Related Products
+      &lt;/h2&gt;
+      &lt;div className=&quot;grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6&quot;&gt;
+        {related.map((product) =&gt; (
+          &lt;ProductCard key={product.id} product={product} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+const ProductPage: React.FC = () =&gt; {
+  const { productId } = useParams&lt;{ productId: string }&gt;();
+  const { getProductById } = useProductStore();
+  const { handleAddToCart } = useCartStore();
+
+  const [product, setProduct] = useState&lt;Product | null&gt;(null);
+  const [loading, setLoading] = useState&lt;boolean&gt;(true);
+
+  useEffect(() =&gt; {
+    window.scrollTo(0, 0); // Scroll to top on product change
+    const loadProduct = async () =&gt; {
+      if (!productId) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      try {
+        const fetchedProduct = await getProductById(productId);
+        setProduct(fetchedProduct);
+      } catch (err) {
+        console.error(&#x27;Error fetching product:&#x27;, err);
+        setProduct(null);
+        toast.error(&#x27;Could not load product details.&#x27;);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadProduct();
+  }, [productId, getProductById]);
+
+  const onAddToCart = useCallback(() =&gt; {
+    if (product) {
+      handleAddToCart(product);
+    }
+  }, [product, handleAddToCart]);
+
+  if (loading) {
+    return (
+      &lt;div className=&quot;flex items-center justify-center min-h-screen&quot;&gt;
+        &lt;Spinner /&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  if (!product) {
+    return &lt;ProductNotFound /&gt;;
+  }
+
+  return (
+    &lt;div className=&quot;container mx-auto px-4 py-8 pt-24 md:pt-32&quot;&gt;
+      &lt;Breadcrumb product={product} /&gt;
+      &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12&quot;&gt;
+        &lt;ProductImage image={product.image || &#x27;&#x27;} name={product.name} /&gt;
+        &lt;ProductInformation product={product} onAddToCart={onAddToCart} /&gt;
+      &lt;/div&gt;
+      &lt;RelatedProducts
+        category={product.category}
+        currentProductId={product.id}
+      /&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default ProductPage;</div>
+    </div>
+</body>
+</html>

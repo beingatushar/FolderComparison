@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: services/imageUploadService.ts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: services/imageUploadService.ts</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> services/imageUploadService.ts</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import axios from &#x27;axios&#x27;;
+
+const handleApiError = (error: unknown): string =&gt; {
+  if (axios.isAxiosError(error)) {
+    return error.response?.data?.message || error.message;
+  }
+  return &#x27;An unknown error occurred during image upload&#x27;;
+};
+
+export const uploadImage = async (imageFile: File): Promise&lt;string&gt; =&gt; {
+  const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+  const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+  const CLOUDINARY_API_URL = import.meta.env.VITE_CLOUDINARY_API_URL;
+  const CHUNK_SIZE = 5 * 1024 * 1024; // 5MB
+
+  const uniqueUploadId = `uqid-${Date.now()}`;
+  const totalChunks = Math.ceil(imageFile.size / CHUNK_SIZE);
+
+  const uploadChunk = async (start: number, end: number): Promise&lt;any&gt; =&gt; {
+    const formData = new FormData();
+    formData.append(&#x27;file&#x27;, imageFile.slice(start, end));
+    formData.append(&#x27;cloud_name&#x27;, CLOUD_NAME);
+    formData.append(&#x27;upload_preset&#x27;, UPLOAD_PRESET);
+    const contentRange = `bytes ${start}-${end - 1}/${imageFile.size}`;
+
+    try {
+      const response = await axios.post(
+        `${CLOUDINARY_API_URL}/${CLOUD_NAME}/auto/upload`,
+        formData,
+        {
+          headers: {
+            &#x27;X-Unique-Upload-Id&#x27;: uniqueUploadId,
+            &#x27;Content-Range&#x27;: contentRange,
+            &#x27;Content-Type&#x27;: &#x27;multipart/form-data&#x27;,
+          },
+        }
+      );
+      return response.data;
+    } catch (error: unknown) {
+      throw new Error(handleApiError(error));
+    }
+  };
+
+  try {
+    let uploadResult: any;
+
+    for (let currentChunk = 0; currentChunk &lt; totalChunks; currentChunk++) {
+      const start = currentChunk * CHUNK_SIZE;
+      const end = Math.min(start + CHUNK_SIZE, imageFile.size);
+      uploadResult = await uploadChunk(start, end);
+    }
+
+    if (!uploadResult || !uploadResult.secure_url) {
+      throw new Error(&#x27;Image upload failed, no secure URL returned.&#x27;);
+    }
+
+    return uploadResult.secure_url;
+  } catch (error: unknown) {
+    throw new Error(handleApiError(error));
+  }
+};</div>
+    </div>
+</body>
+</html>

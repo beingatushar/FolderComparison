@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.tushar'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // For logging: Replaces the custom Write-Log function
+    implementation 'org.slf4j:slf4j-api:2.0.7'
+    implementation 'ch.qos.logback:logback-classic:1.4.7'
+
+    // For file/folder comparison: Replicates the folder diffing logic
+    implementation 'io.github.java-diff-utils:java-diff-utils:4.12'
+
+    // For HTML templating: Replicates the PowerShell HTML generation functions
+    implementation 'org.freemarker:freemarker:2.3.32'
+
+    // For configuration parsing: Reads the input.txt file
+    implementation 'commons-configuration:commons-configuration:1.10'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.1'
+}
+
+test {
+    useJUnitPlatform()
+}

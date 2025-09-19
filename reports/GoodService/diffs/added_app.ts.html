@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: app.ts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: app.ts</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> app.ts</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-green-600">Added</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import express from &quot;express&quot;;
+import cors from &quot;cors&quot;;
+import morgan from &quot;morgan&quot;;
+import productRoutes from &quot;./api/routes/productRoutes&quot;;
+import { connectDB } from &quot;./utils/db&quot;;
+import errorHandler from &quot;./middlewares/errorHandler&quot;;
+import { ApiError } from &quot;./utils/ApiError&quot;;
+
+const app = express();
+
+// Middlewares
+app.use(morgan(&quot;combined&quot;));
+app.use(cors({ origin: &quot;*&quot;, credentials: true }));
+app.use(express.json({ limit: &quot;16kb&quot; }));
+app.use(express.urlencoded({ extended: true, limit: &quot;16kb&quot; }));
+
+// Connect to DB
+connectDB();
+
+// API Routes
+app.use(&quot;/api/products&quot;, productRoutes);
+
+// Health check
+app.get(&quot;/api/health&quot;, (req, res) =&gt; {
+  res.status(200).json({ status: &quot;healthy&quot; });
+});
+
+// Handle 404 - Not Found
+app.use((req, res, next) =&gt; {
+  next(new ApiError(404, &quot;Not Found&quot;));
+});
+
+// Global Error Handler
+app.use(errorHandler);
+
+export default app;</div>
+    </div>
+</body>
+</html>

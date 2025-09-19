@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>File Status: pages/HomePage.tsx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .pre-wrap { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">File Status: pages/HomePage.tsx</h1>
+        <p class="text-gray-700 mb-2"><span class="font-semibold">File Path:</span> pages/HomePage.tsx</p>
+        <p class="text-gray-700"><span class="font-semibold">Status:</span> <span class="font-bold text-red-600">Deleted</span></p>
+        <div class="mt-4 p-4 bg-gray-100 rounded-lg overflow-auto pre-wrap">import React, { useEffect, useState } from &#x27;react&#x27;;
+import { Link } from &#x27;react-router-dom&#x27;;
+import { toast } from &#x27;react-hot-toast&#x27;;
+import { FaGift, FaStar, FaShippingFast } from &#x27;react-icons/fa&#x27;;
+
+import HeroSection from &#x27;../components/common/HeroSection&#x27;;
+import CategorySlider from &#x27;../components/CategorySlider&#x27;;
+import Spinner from &#x27;../components/common/Spinner&#x27;;
+import { ProductCard } from &#x27;../components/ProductCard&#x27;;
+import { useProductStore } from &#x27;../stores/useProductStore&#x27;;
+import { Product } from &#x27;../types/product.types&#x27;;
+
+import homepageImage from &#x27;../assets/home.png&#x27;;
+import ProductCardSkeleton from &#x27;../components/common/ProductCardSkeleton&#x27;;
+
+const FeaturedProducts: React.FC = () =&gt; {
+  const { fetchAllProducts } = useProductStore();
+  const [featured, setFeatured] = useState&lt;Product[]&gt;([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() =&gt; {
+    const loadFeatured = async () =&gt; {
+      setIsLoading(true);
+      try {
+        const products = await fetchAllProducts({
+          sortBy: &#x27;rating-high-to-low&#x27;,
+        });
+        setFeatured(products.slice(0, 4));
+      } catch (error) {
+        console.error(&#x27;Failed to fetch featured products&#x27;, error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadFeatured();
+  }, [fetchAllProducts]);
+
+  return (
+    &lt;section className=&quot;bg-white dark:bg-brand-dark py-16&quot;&gt;
+      &lt;div className=&quot;container mx-auto px-6&quot;&gt;
+        &lt;h2 className=&quot;text-3xl md:text-4xl font-bold text-center text-gray-900 dark:text-gray-100 mb-12&quot;&gt;
+          Featured Products
+        &lt;/h2&gt;
+        &lt;div className=&quot;grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6&quot;&gt;
+          {isLoading
+            ? Array.from({ length: 4 }).map((_, index) =&gt; (
+                &lt;ProductCardSkeleton key={index} /&gt;
+              ))
+            : featured.map((product) =&gt; (
+                &lt;ProductCard key={product.id} product={product} /&gt;
+              ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+};
+
+const OurPromise: React.FC = () =&gt; {
+  const promises = [
+    {
+      icon: &lt;FaGift size={32} className=&quot;text-theme-primary&quot; /&gt;,
+      title: &#x27;Uniquely Handcrafted&#x27;,
+      description:
+        &#x27;Every item is crafted with love, ensuring no two pieces are exactly alike.&#x27;,
+    },
+    {
+      icon: &lt;FaStar size={32} className=&quot;text-theme-primary&quot; /&gt;,
+      title: &#x27;Premium Quality&#x27;,
+      description:
+        &#x27;We use only the finest materials to create products that last.&#x27;,
+    },
+    {
+      icon: &lt;FaShippingFast size={32} className=&quot;text-theme-primary&quot; /&gt;,
+      title: &#x27;Fast &amp; Reliable Shipping&#x27;,
+      description:
+        &#x27;Your treasures are packed with care and shipped to you promptly.&#x27;,
+    },
+  ];
+
+  return (
+    &lt;section className=&quot;bg-theme-secondary dark:bg-brand-dark-secondary py-16&quot;&gt;
+      &lt;div className=&quot;container mx-auto px-6&quot;&gt;
+        &lt;h2 className=&quot;text-3xl md:text-4xl font-bold text-center text-gray-900 dark:text-gray-100 mb-12&quot;&gt;
+          Our Promise
+        &lt;/h2&gt;
+        &lt;div className=&quot;grid grid-cols-1 md:grid-cols-3 gap-8 text-center&quot;&gt;
+          {promises.map((promise) =&gt; (
+            &lt;div key={promise.title} className=&quot;p-6&quot;&gt;
+              &lt;div className=&quot;flex justify-center mb-4&quot;&gt;{promise.icon}&lt;/div&gt;
+              &lt;h3 className=&quot;text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2&quot;&gt;
+                {promise.title}
+              &lt;/h3&gt;
+              &lt;p className=&quot;text-gray-600 dark:text-gray-400&quot;&gt;
+                {promise.description}
+              &lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+};
+
+const HomePage: React.FC = () =&gt; {
+  const getAllCategories = useProductStore((state) =&gt; state.getAllCategories);
+  const [loading, setLoading] = useState&lt;boolean&gt;(true);
+  const [allCategories, setAllCategories] = useState&lt;string[]&gt;([]);
+
+  useEffect(() =&gt; {
+    const loadCategories = async () =&gt; {
+      setLoading(true);
+      try {
+        const categories = await getAllCategories();
+        setAllCategories(categories);
+      } catch (error) {
+        console.error(&#x27;Error fetching categories:&#x27;, error);
+        toast.error(&#x27;Failed to load product categories.&#x27;);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadCategories();
+  }, [getAllCategories]);
+
+  return (
+    &lt;div className=&quot;animate-fade-in&quot;&gt;
+      &lt;HeroSection
+        title=&quot;Handmade with Heart&quot;
+        subtitle=&quot;Discover unique gifts and sweet indulgences crafted with love.&quot;
+        backgroundImage={homepageImage}
+      &gt;
+        &lt;Link
+          to=&quot;/shop&quot;
+          className=&quot;mt-8 inline-block bg-theme-primary text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition duration-300 shadow-lg transform hover:scale-105&quot;
+        &gt;
+          Shop Now
+        &lt;/Link&gt;
+      &lt;/HeroSection&gt;
+
+      &lt;OurPromise /&gt;
+
+      &lt;FeaturedProducts /&gt;
+
+      &lt;section className=&quot;container mx-auto px-6 py-12&quot;&gt;
+        {loading ? (
+          &lt;div className=&quot;flex justify-center&quot;&gt;
+            &lt;Spinner /&gt;
+          &lt;/div&gt;
+        ) : (
+          &lt;div className=&quot;space-y-12&quot;&gt;
+            {allCategories.map((category) =&gt; (
+              &lt;CategorySlider key={category} category={category} /&gt;
+            ))}
+          &lt;/div&gt;
+        )}
+      &lt;/section&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default HomePage;</div>
+    </div>
+</body>
+</html>
