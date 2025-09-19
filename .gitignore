@@ -1,10 +1,20 @@
+# =================================================================
+# Gradle / Build System Files
+# =================================================================
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
+# =================================================================
+# IDE Files
+# =================================================================
 ### IntelliJ IDEA ###
+.idea/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
@@ -24,9 +34,6 @@ out/
 .settings
 .springBeans
 .sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
 
 ### NetBeans ###
 /nbproject/private/
@@ -38,9 +45,6 @@ bin/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
-.DS_Store
-
 # =================================================================
 # Python Related
 # =================================================================
@@ -51,7 +55,6 @@ __pycache__/
 *.egg
 *.egg-info/
 dist/
-build/
 *.pyo
 *.pyd
 
@@ -76,8 +79,6 @@ input.txt
 # Common IDE / Editor / OS files
 # =================================================================
 # IDE directories
-.idea/
-.vscode/
 *.swp
 *.swo
 *~
